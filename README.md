@@ -4,11 +4,13 @@
 
 **Stack:** Robotics - ROS 2
 
-**Status:** v0.2.0 development checkpoint (2020-01-08)
+**Status:** v0.4.0 development checkpoint (2021-02-01)
 
 ## Recent checkpoints
 - v0.1.0 (2020-01-05): Scaffold ROS 2 package metadata for bag anomaly digest
 - v0.2.0 (2020-01-08): document Add analyzer configuration and clock-regression detection implementation notes in DEVLOG
+- v0.3.0 (2021-01-27): Add analyzer configuration and clock-regression detection
+- v0.4.0 (2021-02-01): review Detect per-topic silence gaps and burst rates in analyzer implementation notes in DEVLOG
 
 ## Next milestone
-- v0.3.0: Add analyzer configuration and clock-regression detection
+- v0.6.0: Detect per-topic silence gaps and burst rates in analyzer
