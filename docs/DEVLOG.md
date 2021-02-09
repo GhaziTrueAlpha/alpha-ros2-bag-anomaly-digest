@@ -6,3 +6,6 @@
 ## v0.4.0 — 2021-02-01
 - review Detect per-topic silence gaps and burst rates in analyzer implementation notes in DEVLOG
 
+## v0.5.0 — 2021-02-09
+- capture Detect per-topic silence gaps and burst rates in analyzer implementation notes in DEVLOG
+
