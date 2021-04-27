@@ -46,9 +46,37 @@ def analyze_events(events, config=None):
     by_topic = defaultdict(list)
     for t, topic in clean:
         by_topic[topic].append(t)
+    stats = {}
+    for topic, times in sorted(by_topic.items()):
+        times.sort()
+        max_gap = 0.0
+        gap_at = 0.0
+        for a, b in zip(times, times[1:]):
+            if b - a > max_gap:
+                max_gap = b - a
+                gap_at = a
+        max_burst = 0
+        burst_at = 0.0
+        left = 0
+        for right, t in enumerate(times):
+            while t - times[left] > cfg["burst_window_s"]:
+                left += 1
+            count = right - left + 1
+            if count > max_burst:
+                max_burst = count
+                burst_at = times[left]
+        stats[topic] = {"count": len(times), "max_gap_s": round(max_gap, 3), "max_burst_count": max_burst}
+        if len(times) >= 2 and max_gap > cfg["silence_gap_s"]:
+            severity = "critical" if max_gap >= cfg["critical_gap_s"] else "warning"
+            anomalies.append({"kind": "silence_gap", "severity": severity, "topic": topic,
+                              "gap_s": round(max_gap, 3), "at_s": round(gap_at, 3)})
+        if max_burst >= cfg["burst_events"]:
+            anomalies.append({"kind": "burst", "severity": "warning", "topic": topic,
+                              "events": max_burst, "window_s": cfg["burst_window_s"],
+                              "at_s": round(burst_at, 3)})
     times_all = [t for t, _ in clean]
     health = "critical" if any(a["severity"] == "critical" for a in anomalies) else ("warning" if anomalies else "ok")
+    anomalies.sort(key=lambda a: (0 if a["severity"] == "critical" else 1 if a["severity"] == "warning" else 2, a.get("at_s", -1)))
     return {"event_count": len(clean), "invalid_count": invalid, "topic_count": len(by_topic),
             "duration_s": round(max(times_all) - min(times_all), 3), "health": health,
-            "anomalies": anomalies,
-            "topic_stats": {topic: {"count": len(times)} for topic, times in sorted(by_topic.items())}}
+            "anomalies": anomalies, "topic_stats": stats}
