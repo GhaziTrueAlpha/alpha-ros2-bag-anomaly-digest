@@ -9,3 +9,6 @@
 ## v0.5.0 — 2021-02-09
 - capture Detect per-topic silence gaps and burst rates in analyzer implementation notes in DEVLOG
 
+## v0.9.0 — 2023-04-14
+- tighten Add rclpy live node publishing periodic JSON anomaly digests implementation notes in DEVLOG
+
