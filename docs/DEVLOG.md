@@ -12,3 +12,6 @@
 ## v0.9.0 — 2023-04-14
 - tighten Add rclpy live node publishing periodic JSON anomaly digests implementation notes in DEVLOG
 
+## v0.12.0 — 2024-04-19
+- polish Add sample telemetry fixture and clean-stream analyzer tests implementation notes in DEVLOG
+
