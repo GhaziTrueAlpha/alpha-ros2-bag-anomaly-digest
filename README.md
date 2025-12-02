@@ -4,15 +4,15 @@
 
 **Stack:** Robotics - ROS 2
 
-**Status:** v0.12.0 development checkpoint (2024-04-19)
+**Status:** v0.14.0 development checkpoint (2025-12-02)
 
 ## Recent checkpoints
-- v0.7.0 (2022-12-21): Add JSONL and rosbag2 metadata readers with rate digest
-- v0.8.0 (2023-04-06): Add offline digest CLI with JSON output and exit codes
 - v0.9.0 (2023-04-14): tighten Add rclpy live node publishing periodic JSON anomaly digests implementation notes in DEVLOG
 - v0.10.0 (2023-08-01): Add rclpy live node publishing periodic JSON anomaly digests
 - v0.11.0 (2024-04-15): Add launch file exposing live digest thresholds
 - v0.12.0 (2024-04-19): polish Add sample telemetry fixture and clean-stream analyzer tests implementation notes in DEVLOG
+- v0.13.0 (2025-11-20): Add sample telemetry fixture and clean-stream analyzer tests
+- v0.14.0 (2025-12-02): tighten Add tests for gap burst clock regression and invalid rows implementation notes in DEVLOG
 
 ## Next milestone
-- v0.13.0: Add sample telemetry fixture and clean-stream analyzer tests
+- v0.15.0: Add tests for gap burst clock regression and invalid rows

@@ -15,3 +15,6 @@
 ## v0.12.0 — 2024-04-19
 - polish Add sample telemetry fixture and clean-stream analyzer tests implementation notes in DEVLOG
 
+## v0.14.0 — 2025-12-02
+- tighten Add tests for gap burst clock regression and invalid rows implementation notes in DEVLOG
+
