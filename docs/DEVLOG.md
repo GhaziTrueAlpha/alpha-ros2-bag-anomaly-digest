@@ -18,3 +18,6 @@
 ## v0.14.0 — 2025-12-02
 - tighten Add tests for gap burst clock regression and invalid rows implementation notes in DEVLOG
 
+## v0.16.0 — 2026-09-16
+- capture Harden analyzer config validation and strict metadata parsing implementation notes in DEVLOG
+
