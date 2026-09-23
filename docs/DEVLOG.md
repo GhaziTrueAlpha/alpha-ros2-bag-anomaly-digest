@@ -21,3 +21,6 @@
 ## v0.16.0 — 2026-09-16
 - capture Harden analyzer config validation and strict metadata parsing implementation notes in DEVLOG
 
+## v0.17.0 — 2026-09-23
+- summarize Harden analyzer config validation and strict metadata parsing implementation notes in DEVLOG
+
