@@ -9,18 +9,42 @@ DEFAULT_CONFIG = {
     "burst_window_s": 1.0,
 }
 
-def analyze_events(events, config=None):
+def _validated_config(config):
     cfg = dict(DEFAULT_CONFIG)
-    cfg.update(config or {})
+    overrides = config or {}
+    unknown = sorted(key for key in overrides if key not in DEFAULT_CONFIG)
+    if unknown:
+        raise ValueError("unknown analyzer config keys: " + ", ".join(unknown))
+    cfg.update(overrides)
+    for key in ("silence_gap_s", "critical_gap_s", "burst_window_s"):
+        value = cfg[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+            raise ValueError(key + " must be a positive number")
+    if isinstance(cfg["burst_events"], bool) or not isinstance(cfg["burst_events"], int) or cfg["burst_events"] < 2:
+        raise ValueError("burst_events must be an integer >= 2")
+    if cfg["critical_gap_s"] < cfg["silence_gap_s"]:
+        raise ValueError("critical_gap_s must be >= silence_gap_s")
+    return cfg
+
+def analyze_events(events, config=None):
+    cfg = _validated_config(config)
     clean = []
     invalid = 0
     for ev in events:
-        try:
-            t = float(ev["t"])
-            topic = str(ev["topic"])
-        except (KeyError, TypeError, ValueError):
+        if not isinstance(ev, dict):
             invalid += 1
             continue
+        raw_t = ev.get("t")
+        topic = ev.get("topic")
+        if isinstance(raw_t, bool) or not isinstance(topic, str):
+            invalid += 1
+            continue
+        try:
+            t = float(raw_t)
+        except (TypeError, ValueError):
+            invalid += 1
+            continue
+        topic = topic.strip()
         if not math.isfinite(t) or not topic or t < 0:
             invalid += 1
             continue

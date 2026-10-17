@@ -1,5 +1,6 @@
 """Readers for JSONL telemetry streams and rosbag2 metadata.yaml files."""
 import json
+import math
 import pathlib
 import re
 
@@ -19,17 +20,32 @@ def read_jsonl(path):
 
 def read_bag_metadata(path):
     text = pathlib.Path(path).read_text(encoding="utf-8")
-    duration = re.search(r"duration:\s*\n\s+nanoseconds:\s*(\d+)", text)
+    if "topics_with_message_count:" not in text:
+        raise ValueError("missing topics_with_message_count")
+    duration = re.search(r"duration:\s*\n\s+nanoseconds:\s*(-?\d+)", text)
     if not duration:
         raise ValueError("missing duration.nanoseconds")
+    nanoseconds = int(duration.group(1))
+    if nanoseconds < 0:
+        raise ValueError("negative bag duration")
     pattern = re.compile(r"-\s+topic_metadata:\s*\n\s+name:\s*(\S+)\s*\n\s+type:\s*(\S+).*?\n\s+message_count:\s*(\d+)", re.S)
     topics = []
-    for name, msg_type, count in pattern.findall(text):
-        topics.append({"name": name.strip("\"'"), "type": msg_type.strip("\"'"), "count": int(count)})
-    return {"duration_s": int(duration.group(1)) / 1e9, "topics": topics}
+    for raw_name, raw_type, raw_count in pattern.findall(text):
+        name = raw_name.strip("\"'")
+        if not name.startswith("/"):
+            raise ValueError("invalid topic name in metadata: " + name)
+        count = int(raw_count)
+        if count < 0:
+            raise ValueError("negative message count for " + name)
+        topics.append({"name": name, "type": raw_type.strip("\"'"), "count": count})
+    return {"duration_s": nanoseconds / 1e9, "topics": topics}
 
 def digest_bag_metadata(meta, high_rate_hz=100.0):
-    duration = max(float(meta.get("duration_s", 0.0)), 0.0)
+    if isinstance(high_rate_hz, bool) or not isinstance(high_rate_hz, (int, float)) or not math.isfinite(high_rate_hz) or high_rate_hz <= 0:
+        raise ValueError("high_rate_hz must be a positive number")
+    duration = float(meta.get("duration_s", 0.0))
+    if not math.isfinite(duration) or duration < 0:
+        raise ValueError("duration_s must be non-negative and finite")
     topics = []
     anomalies = []
     for item in meta.get("topics", []):
