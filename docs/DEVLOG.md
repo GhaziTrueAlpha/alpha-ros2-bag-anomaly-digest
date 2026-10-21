@@ -24,3 +24,6 @@
 ## v0.17.0 — 2026-09-23
 - summarize Harden analyzer config validation and strict metadata parsing implementation notes in DEVLOG
 
+## v0.19.0 — 2026-10-21
+- clarify Harden node parameter validation and CLI report error paths implementation notes in DEVLOG
+
