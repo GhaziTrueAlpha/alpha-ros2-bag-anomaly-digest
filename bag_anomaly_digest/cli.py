@@ -27,10 +27,20 @@ def run_digest(args):
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
-    report = run_digest(args)
+    try:
+        report = run_digest(args)
+    except (OSError, ValueError) as exc:
+        print("bag_anomaly_digest error: " + str(exc), file=sys.stderr)
+        return 1
     text = json.dumps(report, indent=2, sort_keys=True)
     if args.report_out:
-        pathlib.Path(args.report_out).write_text(text + "\n", encoding="utf-8")
+        out = pathlib.Path(args.report_out)
+        try:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text + "\n", encoding="utf-8")
+        except OSError as exc:
+            print("cannot write report: " + str(exc), file=sys.stderr)
+            return 1
     print(text)
     return 0 if report["health"] != "critical" else 2
 
