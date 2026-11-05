@@ -27,3 +27,6 @@
 ## v0.19.0 — 2026-10-21
 - clarify Harden node parameter validation and CLI report error paths implementation notes in DEVLOG
 
+## v0.20.0 — 2026-11-05
+- tighten summarizer_node.py design notes ahead of v0.21.0
+
