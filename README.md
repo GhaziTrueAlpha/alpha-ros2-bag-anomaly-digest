@@ -4,15 +4,15 @@
 
 **Stack:** Robotics - ROS 2
 
-**Status:** v0.20.0 development checkpoint (2026-11-05)
+**Status:** v0.22.0 development checkpoint (2026-11-13)
 
 ## Recent checkpoints
-- v0.15.0 (2026-09-14): Add tests for gap burst clock regression and invalid rows
-- v0.16.0 (2026-09-16): capture Harden analyzer config validation and strict metadata parsing implementation notes in DEVLOG
 - v0.17.0 (2026-09-23): summarize Harden analyzer config validation and strict metadata parsing implementation notes in DEVLOG
 - v0.18.0 (2026-10-17): Harden analyzer config validation and strict metadata parsing
 - v0.19.0 (2026-10-21): clarify Harden node parameter validation and CLI report error paths implementation notes in DEVLOG
 - v0.20.0 (2026-11-05): tighten summarizer_node.py design notes ahead of v0.21.0
+- v0.21.0 (2026-11-05): Harden node parameter validation and CLI report error paths
+- v0.22.0 (2026-11-13): polish Add edge-case contract tests and bump package version implementation notes in DEVLOG
 
 ## Next milestone
-- v0.21.0: Harden node parameter validation and CLI report error paths
+- v1.0.0: Add edge-case contract tests and bump package version

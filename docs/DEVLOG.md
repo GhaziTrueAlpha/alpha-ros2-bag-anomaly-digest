@@ -30,3 +30,6 @@
 ## v0.20.0 — 2026-11-05
 - tighten summarizer_node.py design notes ahead of v0.21.0
 
+## v0.22.0 — 2026-11-13
+- polish Add edge-case contract tests and bump package version implementation notes in DEVLOG
+
