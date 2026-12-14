@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>bag_anomaly_digest</name>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
   <description>Offline and live anomaly digest for rosbag2 telemetry.</description>
   <maintainer email="maintainer@example.com">Portfolio Maintainer</maintainer>
   <license>MIT</license>
